@@ -2,228 +2,486 @@
 
 # 🧠 OfficeMind AI
 
-### *Enterprise Multi-Agent Office Assistant*
+### *Enterprise Multi-Agent Office Assistant & Workspace*
 
-**"One AI Workspace. Multiple Intelligent Agents."**
+**"One AI Workspace. Ten Intelligent Collaborative Agents."**
 
-[![React 19](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Gemini 3.6 Flash](https://img.shields.io/badge/Google_Gemini-3.6_Flash-8E44AD?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Express Backend](https://img.shields.io/badge/Express-4.21-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Google Gemini 3.6 Flash](https://img.shields.io/badge/Google_Gemini-3.6_Flash-8E44AD?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Express Backend](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-## 📋 Executive Overview
+## 📚 Table of Contents
 
-**OfficeMind AI** is a production-quality, enterprise-grade AI Workspace that unites 10 specialized intelligent agents into a cohesive office operating system. Designed to mirror the combined power of **Microsoft Copilot**, **Notion AI**, and **ChatGPT**, OfficeMind AI orchestrates complex multi-agent workflows, parses enterprise documents, analyzes business data, synthesizes meeting minutes, ranks job candidates, and enforces team tasks with full Explainable AI traceability.
-
----
-
-## 🏛 Core System Architecture
-
-OfficeMind AI uses a **Server-Side Agent Orchestrator** powered by Google Gemini 3.6 Flash and `@google/genai`. All requests pass through an intent classification router before dispatching to specialized agents or multi-agent pipelines.
-
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                       USER QUERY                                       │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        ROUTER AGENT (Central Dispatch Engine)                          │
-│         - Analyzes intent, keywords, attached document types, and session state        │
-│         - Determines primary domain agent & configures cross-agent collaborators       │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-         ┌──────────────────────────────────┼──────────────────────────────────┐
-         ▼                                  ▼                                  ▼
-┌──────────────────┐               ┌──────────────────┐               ┌──────────────────┐
-│  RESEARCH AGENT  │               │ DOCUMENT AGENT   │               │ MEETING AGENT    │
-│  - Web Grounding │               │ - PDF/Word/Excel │               │ - Transcripts    │
-│  - Citations     │               │ - Extract Tables │               │ - Action Items   │
-└────────┬─────────┘               └────────┬─────────┘               └────────┬─────────┘
-         │                                  │                                  │
-         └──────────────────────────────────┼──────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        SERVER LLM REASONING & TOOL EXECUTION                           │
-│        - Google Search Grounding  •  Multimodal Gemini Extraction  • KB Search        │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                       EXPLAINABLE AI & INSIGHTS RESPONSE ENGINE                        │
-│ - Markdown Output  •  Confidence Score %  •  Reasoning Steps  • Grounded Sources       │
-│ - Recharts Analytics Data  • Mermaid Flowcharts  • Smart Suggested Actions             │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+- [Executive Vision & Platform Overview](#-executive-vision--platform-overview)
+- [System Architecture & Multi-Agent Orchestration](#-system-architecture--multi-agent-orchestration)
+- [The 10 Specialized Agents Catalog](#-the-10-specialized-agents-catalog)
+- [Advanced Enterprise Features](#-advanced-enterprise-features)
+  - [Explainable AI (XAI) & Reasoning Trace](#1-explainable-ai-xai--reasoning-trace)
+  - [Multimodal Document Intelligence Engine](#2-multimodal-document-intelligence-engine)
+  - [Embedded Data Analytics & Interactive Visuals](#3-embedded-data-analytics--interactive-visuals)
+  - [Voice Intelligence (TTS & STT)](#4-voice-intelligence-tts--stt)
+  - [Keyboard-First Command Palette (`Ctrl+K`)](#5-keyboard-first-command-palette-ctrlk)
+  - [Smart Suggested Actions](#6-smart-suggested-actions)
+- [REST API Reference & Endpoint Specifications](#-rest-api-reference--endpoint-specifications)
+- [Project Structure & Component Directory](#-project-structure--component-directory)
+- [Installation & Environment Setup](#-installation--environment-setup)
+  - [Prerequisites](#prerequisites)
+  - [Obtaining a Gemini API Key](#obtaining-a-gemini-api-key)
+  - [Local Development Launch](#local-development-launch)
+  - [Production Build & Bundling](#production-build--bundling)
+- [Troubleshooting & Frequently Asked Questions](#-troubleshooting--frequently-asked-questions)
+- [Architectural Trade-offs & Future Roadmap](#-architectural-trade-offs--future-roadmap)
+- [License & Acknowledgments](#-license--acknowledgments)
 
 ---
 
-## 🤖 The 10 Specialized Agents
+## 🌟 Executive Vision & Platform Overview
 
-| Icon | Agent Name | Role | Key Capabilities & Functionality |
-| :---: | :--- | :--- | :--- |
-| 🧩 | **Router Agent** | Central Dispatch | Classifies incoming intent, maintains session context, auto-routes queries, and orchestrates multi-agent collaboration. |
-| 🔍 | **Research Agent** | Deep Web Synthesis | Live Google Search grounding, verified web citations, side-by-side competitor matrices, and executive summaries. |
-| 📄 | **Document Intelligence** | File Extraction | Extracts text, key clauses, financial tables, and structured metadata from PDF, DOCX, CSV, Excel, and scanned images. |
-| 📹 | **Meeting Intelligence** | Transcript Analysis | Converts raw transcripts into executive summaries, key decisions, action items with owners/deadlines, and follow-up emails. |
-| 👤 | **Resume Intelligence** | ATS Talent Evaluator | Calculates candidate ATS fit scores against job descriptions, identifies skill gaps, ranks talent, and formulates interview questions. |
-| 📊 | **Data Analytics Agent** | Business Insights | Computes statistical metrics on spreadsheets, identifies revenue drops/anomalies, and returns formatted Recharts payloads. |
-| ✉️ | **Email Assistant** | Corporate Comms | Drafts high-impact business emails, adjusts tone (Executive, Friendly, Persuasive), summarizes threads, and structures proposals. |
-| 🗄️ | **Knowledge Base Agent** | Repository Q&A | Indexes internal company policies, handbooks, and SOPs for fast semantic retrieval and compliance verification. |
-| 📅 | **Calendar Agent** | Schedule Optimizer | Detects meeting double-bookings, proposes optimal free time slots, drafts structured meeting agendas, and logs reminders. |
-| 📋 | **Task Management** | Priority Planner | Generates prioritized task lists (Eisenhower Matrix), assigns agent owners, tracks progress, and outputs planner reports. |
+**OfficeMind AI** is a production-grade enterprise multi-agent office workspace designed to replace fragmented corporate tools with a single unified, intelligent operating system. It combines the contextual document editing of **Notion AI**, the cross-application enterprise search of **Microsoft Copilot**, and the conversational reasoning of **ChatGPT** into a modular micro-agent architecture.
+
+In modern office environments, tasks span multiple domains: analyzing spreadsheets, auditing PDF contracts, summarizing meeting audio transcripts, screening candidate resumes, drafting executive client emails, querying HR policies, and planning project deadlines. Rather than relying on a single generic LLM prompt, OfficeMind AI assigns specialized **domain expert agents**—each equipped with its own system instructions, grounding tools, memory context, and visual output handlers.
+
+### Key Value Pillars
+1. **Intelligent Router Agent**: Auto-classifies incoming user prompts and document attachments to delegate work to the optimal agent or multi-agent collaboration pipeline.
+2. **Explainable AI (XAI)**: Every agent answer includes step-by-step reasoning traces, confidence percentages, latency metrics, and verified search grounding citations.
+3. **No Unsolicited Bloat**: Clean, dense, desktop-first enterprise layout featuring dark slate, corporate blue, and modern light themes with smooth transitions.
+4. **Production Readiness**: Full-stack Node.js / Express architecture running server-side Google GenAI calls with zero client key exposure.
+
+---
+
+## 🏛 System Architecture & Multi-Agent Orchestration
+
+The system follows a strict **Server-Side Proxy Architecture**. Client interactions are sent to the Express API (`/api/chat`), which routes requests through an intent classification layer before calling the `@google/genai` SDK using `gemini-3.6-flash`.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       USER INTERFACE LAYER                                       │
+│    [Chat Workspace]  •  [Executive Dashboard]  •  [Knowledge Base]  •  [Resume Screener]         │
+│    [Meeting Hub]     •  [Task & Calendar]   •  [Command Palette]  •  [Voice Input (STT)]        │
+└────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                                 │
+                                                 │ HTTP / REST API (JSON)
+                                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 EXPRESS BACKEND SERVER (server.ts)                               │
+│                                                                                                  │
+│   ┌──────────────────────────────────────────────────────────────────────────────────────────┐   │
+│   │                              1. ROUTER & CLASSIFIER AGENT                                │   │
+│   │   - Analyzes user prompt, attached document type, and conversation history              │   │
+│   │   - Determines primary target agent & configures cross-agent collaborators               │   │
+│   └────────────────────────────────────────────┬─────────────────────────────────────────────┘   │
+│                                                │                                                 │
+│   ┌────────────────────────────────────────────┴─────────────────────────────────────────────┐   │
+│   │                            2. DOMAIN SPECIALIZED AGENT DISPATCH                          │   │
+│   │  Research │ Document │ Meeting │ Resume │ Analytics │ Email │ Knowledge │ Calendar │ Task│   │
+│   └────────────────────────────────────────────┬─────────────────────────────────────────────┘   │
+│                                                │                                                 │
+│   ┌────────────────────────────────────────────┴─────────────────────────────────────────────┐   │
+│   │                              3. GEMINI 3.6 FLASH REASONING ENGINE                        │   │
+│   │   - System Instructions Injection  •  Google Search Grounding  • KB Context Vector Sync   │   │
+│   └────────────────────────────────────────────┬─────────────────────────────────────────────┘   │
+│                                                │                                                 │
+│   ┌────────────────────────────────────────────┴─────────────────────────────────────────────┐   │
+│   │                            4. EXPLAINABLE RESPONSE SYNTHESIZER                           │   │
+│   │   - Markdown Formatting  • Recharts JSON Payload (`json_chart`) • Mermaid Code Extraction  │   │
+│   │   - Confidence Score Calculation  • Grounded Web Citations  • Smart Action Generation    │   │
+│   └──────────────────────────────────────────────────────────────────────────────────────────┘   │
+└────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                                 │
+                                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 GOOGLE GEMINI AI PLATFORM ENGINE                                 │
+│      - gemini-3.6-flash (LLM Reasoning, Search Grounding, Multimodal PDF/Image Extraction)        │
+│      - gemini-3.1-flash-tts-preview (Neural Text-to-Speech Audio Generation)                       │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Multi-Agent Pipeline Example (Resume Screening Pipeline)
+When a user uploads a candidate resume and requests hiring recommendations:
+1. **Router Agent** identifies the request as candidate evaluation and attaches the **Resume Agent** as primary.
+2. **Resume Agent** extracts candidate skills, education, and ATS fit percentage against the target Job Description.
+3. **Research Agent** collaborates in the background to fetch industry salary benchmarks for the candidate's role using Google Search grounding.
+4. **Task Agent** automatically suggests generating interview scheduling tasks for HR.
+
+---
+
+## 🤖 The 10 Specialized Agents Catalog
+
+OfficeMind AI includes 10 fully configured agents. Each agent operates with a dedicated system instruction prompt, badge styling, and functional domain:
+
+### 1. 🧩 Router Agent
+- **Role**: Central Dispatch & Intent Classifier
+- **Description**: Evaluates raw user prompts, inspects attached file metadata, determines the appropriate domain expert agent, and coordinates multi-agent collaborations.
+- **Capabilities**: Intent classification, context maintenance, follow-up tracking, workflow routing.
+- **Badge Style**: `bg-indigo-500/10 text-indigo-600 border-indigo-500/20`
+
+### 2. 🔍 Research Agent
+- **Role**: Deep Web & Synthesis Engine
+- **Description**: Grounded with live Google Search capabilities. Executes web queries, synthesizes complex market reports, compares competitors, and returns verified web citations with URLs.
+- **Capabilities**: Google Search Grounding, executive summaries, source citation, side-by-side comparison matrices.
+- **Badge Style**: `bg-blue-500/10 text-blue-600 border-blue-500/20`
+
+### 3. 📄 Document Intelligence Agent
+- **Role**: Enterprise File Parser & Extractor
+- **Description**: Processes enterprise documents (PDF, Word DOCX, CSV, Excel XLSX, scanned PNG/JPG images) using Gemini multimodal capabilities. Extracts key clauses, financial tables, and metadata.
+- **Capabilities**: Multi-format document parsing, contract & invoice extraction, structured JSON conversion, key points synthesis.
+- **Badge Style**: `bg-emerald-500/10 text-emerald-600 border-emerald-500/20`
+
+### 4. 📹 Meeting Intelligence Agent
+- **Role**: Transcript & Minutes Synthesizer
+- **Description**: Converts messy meeting transcripts or audio notes into executive summaries, key decisions, action items with owners and deadlines, and follow-up emails.
+- **Capabilities**: Transcript summarization, decision logging, action item assignment, follow-up email generation.
+- **Badge Style**: `bg-violet-500/10 text-violet-600 border-violet-500/20`
+
+### 5. 👤 Resume Intelligence Agent
+- **Role**: Talent & ATS Evaluator
+- **Description**: Compares candidate resumes against job descriptions, calculates ATS fit scores (0-100%), identifies missing skill gaps, and formulates tailored technical interview questions.
+- **Capabilities**: ATS score generation, JD matching, skill gap analysis, interview question generation, candidate ranking.
+- **Badge Style**: `bg-amber-500/10 text-amber-600 border-amber-500/20`
+
+### 6. 📊 Data Analytics Agent
+- **Role**: Business Intelligence & Insights
+- **Description**: Performs statistical computations on tabular spreadsheets, identifies revenue drops or anomalies, explains root causes, and embeds structured Recharts payloads.
+- **Capabilities**: CSV/XLSX statistical computation, anomaly detection, chart data generation (Bar, Line, Pie), predictive forecasting.
+- **Badge Style**: `bg-cyan-500/10 text-cyan-600 border-cyan-500/20`
+
+### 7. ✉️ Email Assistant
+- **Role**: Corporate Communications Specialist
+- **Description**: Composes polished business emails, adjusts tone (Executive, Friendly, Persuasive, Direct), summarizes long email threads, and generates client proposals.
+- **Capabilities**: Email composition, tone adjustment, thread summarization, client proposal generation.
+- **Badge Style**: `bg-rose-500/10 text-rose-600 border-rose-500/20`
+
+### 8. 🗄️ Knowledge Base Agent
+- **Role**: Semantic Repository Search
+- **Description**: Indexes company policies, employee handbooks, travel expense rules, and SOPs. Answers internal questions accurately with document references.
+- **Capabilities**: Semantic document retrieval, internal policy Q&A, SOP indexing, compliance verification.
+- **Badge Style**: `bg-purple-500/10 text-purple-600 border-purple-500/20`
+
+### 9. 📅 Calendar Agent
+- **Role**: Schedule Optimizer & Conflict Resolver
+- **Description**: Detects calendar double-bookings, calculates optimal free time slots across team members, builds meeting agendas, and logs reminders.
+- **Capabilities**: Conflict detection, optimal time slot calculation, meeting agenda builder, reminders.
+- **Badge Style**: `bg-teal-500/10 text-teal-600 border-teal-500/20`
+
+### 10. 📋 Task Management Agent
+- **Role**: Workflow & Priority Planner
+- **Description**: Breaks complex multi-step goals into actionable tasks, applies Eisenhower Matrix priority tags (Low, Medium, High, Urgent), tracks completion, and generates progress planners.
+- **Capabilities**: Priority task creation, daily/weekly planners, progress reporting, deadline enforcement.
+- **Badge Style**: `bg-orange-500/10 text-orange-600 border-orange-500/20`
 
 ---
 
 ## ⚡ Advanced Enterprise Features
 
-### 🛡️ 1. Explainable AI (XAI) Traceability
-Every agent response provides complete visual transparency in the right-hand panel:
-- **Confidence Score**: Real-time percentage score (90%+ accuracy).
-- **LLM Reasoning Steps**: Step-by-step trace showing how the answer was computed.
-- **Grounded Citations**: Direct links and title cards for verified web and document sources.
-- **Latency & Model**: Execution time in milliseconds and model declaration (`gemini-3.6-flash`).
+### 1. Explainable AI (XAI) & Reasoning Trace
+To ensure enterprise compliance and trust, every agent response is backed by an Explainable AI panel in the right sidebar:
+- **Confidence Score Meter**: A dynamic 0-100% confidence rating based on source grounding and prompt clarity.
+- **Reasoning Trace Steps**: Numbered step-by-step breakdown explaining how the agent analyzed the prompt and synthesized data.
+- **Grounded Citations**: Direct links, titles, and text snippets from Google Search or internal Knowledge Base articles.
+- **Telemetry**: Displays latency in milliseconds and model declaration (`gemini-3.6-flash`).
 
-### ⚡ 2. Smart Suggested Actions
-After each query, the assistant generates context-aware one-click shortcuts:
-- **Export as PDF / Markdown**: Download clean markdown reports.
-- **Create Action Task**: Instantly convert key findings into tracked tasks in the Task Planner.
-- **Draft Follow-up Email**: Hand off output to the Email Assistant for drafting.
-- **Generate Visual Flowchart**: Produce a visual process map using Mermaid.js.
+```typescript
+// Sample Explainable AI Metadata Interface
+export interface ExplainableMetadata {
+  reasoning: string[];
+  confidenceScore: number; // e.g. 96
+  sourcesUsed: { title: string; url?: string; snippet?: string }[];
+  modelUsed: string;       // "gemini-3.6-flash"
+  timeTakenMs: number;     // e.g. 780 ms
+  toolsUsed: string[];     // ["Google Search Grounding", "Knowledge Indexer"]
+  collaboratingAgents?: AgentId[];
+}
+```
 
-### 📊 3. Interactive Data Analytics & Diagrams
-- **Recharts Integration**: Dynamic Bar, Line, Pie, and Area charts rendered inline for sales, usage, and revenue metrics.
-- **Mermaid Flowcharts**: Automatic diagram generation for workflow architecture and process flows.
+### 2. Multimodal Document Intelligence Engine
+Users can drag and drop PDF, Word DOCX, CSV, Excel XLSX, TXT, PNG, or JPG files into the upload modal or chat input:
+- **Image & PDF Multimodal Extraction**: Base64 document content is sent to Gemini 3.6 Flash via `inlineData` to perform OCR, table structure recovery, and executive 3-bullet summarization.
+- **Spreadsheet Analytics**: CSV and XLSX files are parsed for immediate statistical processing by the Data Analytics Agent.
 
-### 🎙️ 4. Voice Intelligence (TTS & STT)
-- **Text-to-Speech (TTS)**: Leverages `gemini-3.1-flash-tts-preview` with custom prebuilt voice configs (`Kore`, `Zephyr`, `Puck`, `Charon`).
-- **Speech-to-Text (STT)**: Real-time browser speech recognition for hands-free voice input.
+### 3. Embedded Data Analytics & Interactive Visuals
+When agents compute analytical data or workflow diagrams, they output structured blocks that render as interactive React components:
+- **Recharts Integration**: Using custom ```json_chart ... ``` tags, agents output structured JSON that renders as interactive Bar, Line, or Pie charts with custom tooltips.
+- **Mermaid.js Flowcharts**: Using ```mermaid ... ``` code blocks, process workflows and architecture diagrams render as crisp vector flowcharts.
 
-### ⌨️ 5. Command Palette (`Ctrl+K`)
-Global keyboard overlay for fast agent activation, workspace view navigation, and instant task creation (`task: Buy server domain`).
+```json
+// Example embedded chart JSON output from Data Analytics Agent
+```json_chart
+{
+  "type": "bar",
+  "title": "Quarterly SaaS ARR Growth ($M)",
+  "xAxisKey": "quarter",
+  "dataKeys": ["ARR", "Target"],
+  "data": [
+    { "quarter": "Q1 2026", "ARR": 2.4, "Target": 2.2 },
+    { "quarter": "Q2 2026", "ARR": 3.1, "Target": 3.0 },
+    { "quarter": "Q3 2026", "ARR": 4.2, "Target": 3.8 }
+  ]
+}
+```
+
+### 4. Voice Intelligence (TTS & STT)
+- **Neural Text-to-Speech (TTS)**: Uses `gemini-3.1-flash-tts-preview` to convert agent responses into natural spoken audio. Supports prebuilt voice profiles configurable in Settings (`Kore`, `Zephyr`, `Puck`, `Charon`). Falls back seamlessly to Web Speech API if offline.
+- **Speech-to-Text (STT)**: One-click microphone toggle in the header allows hands-free voice prompting.
+
+### 5. Keyboard-First Command Palette (`Ctrl+K`)
+Pressing `Ctrl+K` (or `Cmd+K`) opens a modal command palette allowing users to:
+- Instantly filter and switch between all 10 intelligent agents.
+- Jump directly to workspace views (Dashboard, Knowledge Base, Resume Screener, Meetings, Tasks).
+- Create instant tasks on the fly by typing `task: Schedule executive audit`.
+
+### 6. Smart Suggested Actions
+At the end of every response, the system presents one-click actionable buttons:
+- 📄 **Export as PDF / Markdown**: Downloads formatted report as a `.md` document.
+- 📋 **Create Action Task**: Automatically converts findings into a pending task in the Task Manager.
+- ✉️ **Draft Follow-up Email**: Hand off findings to the Email Assistant to prepare client outreach.
+- 🔀 **Generate Visual Flowchart**: Prompts the system to render a Mermaid.js diagram.
 
 ---
 
-## 📂 Project Directory Structure
+## 📡 REST API Reference & Endpoint Specifications
+
+OfficeMind AI provides clean, RESTful JSON endpoints implemented in `server.ts`:
+
+### 1. POST `/api/chat`
+Core multi-agent prompt and reasoning endpoint.
+
+**Request Payload:**
+```json
+{
+  "message": "Analyze sales drops in Q2 and generate a chart",
+  "selectedAgentId": "router",
+  "fileContext": {
+    "name": "Q2_Sales_Report.csv",
+    "type": "csv",
+    "extractedText": "Quarter,Sales,Region\nQ1,120000,NA\nQ2,85000,NA"
+  },
+  "chatHistory": [
+    { "sender": "user", "content": "Hello" }
+  ]
+}
+```
+
+**Response Payload:**
+```json
+{
+  "agentId": "analytics",
+  "agentName": "Data Analytics Agent",
+  "content": "Sales dropped by 29.1% in Q2 primarily due to...",
+  "explainable": {
+    "reasoning": [
+      "Analyzed CSV file context for Q1 and Q2 sales numbers.",
+      "Calculated percentage drop of 29.1%.",
+      "Formatted response with Recharts payload."
+    ],
+    "confidenceScore": 98,
+    "sourcesUsed": [],
+    "modelUsed": "gemini-3.6-flash",
+    "timeTakenMs": 740,
+    "toolsUsed": ["Document Extractor", "Pattern Intelligence"],
+    "collaboratingAgents": ["task"]
+  },
+  "suggestions": [
+    { "id": "s1", "label": "Export as PDF / Markdown", "actionType": "export_pdf" }
+  ],
+  "chartData": {
+    "type": "bar",
+    "title": "Quarterly Revenue Comparison",
+    "xAxisKey": "quarter",
+    "dataKeys": ["sales"],
+    "data": [{ "quarter": "Q1", "sales": 120000 }, { "quarter": "Q2", "sales": 85000 }]
+  },
+  "timestamp": "10:15 AM"
+}
+```
+
+### 2. POST `/api/upload`
+Uploads and parses document attachments (Base64 or raw text).
+
+**Request Payload:**
+```json
+{
+  "fileName": "Employment_Contract_2026.pdf",
+  "fileType": "application/pdf",
+  "fileBase64": "data:application/pdf;base64,JVBERi0xLjRN..."
+}
+```
+
+**Response Payload:**
+```json
+{
+  "success": true,
+  "file": {
+    "id": "file-1722510000",
+    "name": "Employment_Contract_2026.pdf",
+    "size": 24500,
+    "type": "pdf",
+    "extractedText": "Extracted contract text...",
+    "summary": "Key terms include 14-day notice period...",
+    "uploadDate": "2026-08-01"
+  }
+}
+```
+
+### 3. POST `/api/tts`
+Generates speech audio using `gemini-3.1-flash-tts-preview`.
+
+**Request Payload:**
+```json
+{
+  "text": "Your meeting transcript has been synthesized into 3 action items.",
+  "voice": "Kore"
+}
+```
+
+**Response Payload:**
+```json
+{
+  "audioBase64": "UklGRiYAAABXQVZFZm10IBAAAAABAAEA...",
+  "mimeType": "audio/pcm"
+}
+```
+
+### 4. GET `/api/knowledge`
+Queries indexed enterprise knowledge base articles. Supports `?q=search_term`.
+
+### 5. GET / POST / PATCH `/api/tasks`
+Task management CRUD endpoints for priority tracking and status updates (`todo`, `in_progress`, `completed`).
+
+---
+
+## 📁 Project Structure & Component Directory
 
 ```
 officemind-ai/
-├── metadata.json                 # Applet name, description & frame permissions
-├── package.json                  # Dependencies & production build/start scripts
-├── server.ts                     # Express backend entry point & Gemini API proxy
-├── index.html                    # Single-Page Application entry point
-├── tsconfig.json                 # TypeScript configuration
-├── vite.config.ts                # Vite frontend bundler configuration
-├── .env.example                  # Required environment variables template
+├── metadata.json                 # Application name, description & frame permissions
+├── package.json                  # Dependencies, build scripts (esbuild server.ts -> dist/server.cjs)
+├── server.ts                     # Express server, Gemini API client, REST endpoints, DB mock
+├── index.html                    # Single Page Application HTML entry point
+├── tsconfig.json                 # TypeScript strict compiler options
+├── vite.config.ts                # Vite config with path aliases (@/*)
+├── .env.example                  # Environment variables documentation
 ├── README.md                     # Comprehensive project documentation
 └── src/
-    ├── main.tsx                  # React 19 root bootstrap
-    ├── App.tsx                   # Main layout container & global state manager
-    ├── index.css                 # Tailwind CSS v4 directives & theme styles
-    ├── types.ts                  # Shared TypeScript interfaces & models
+    ├── main.tsx                  # React 19 root mounting file
+    ├── App.tsx                   # Master App component, view routing, STT logic, global state
+    ├── index.css                 # Tailwind CSS v4 setup & custom scrollbar classes
+    ├── types.ts                  # Shared TypeScript interfaces (AgentInfo, ChatMessage, TaskItem, etc.)
     ├── data/
-    │   └── agents.ts             # 10 Agent metadata definitions & system prompts
+    │   └── agents.ts             # Metadata declarations & system instructions for all 10 agents
     └── components/
-        ├── Header.tsx            # Navigation header, voice toggle, theme picker
-        ├── Sidebar.tsx           # Left drawer, agent list, workspace view picker
-        ├── RightPanel.tsx        # Explainable AI, citations, and smart actions panel
-        ├── ChatWorkspace.tsx     # Multi-agent chat stream, chart & diagram renderer
-        ├── ExecutiveDashboard.tsx# Operations analytics dashboard with Recharts
-        ├── KnowledgeBaseView.tsx # Policy repository search & article creator
-        ├── ResumeScreenerView.tsx# ATS resume evaluator & candidate leaderboard
-        ├── MeetingHubView.tsx    # Transcript synthesizer & action item manager
-        ├── TaskCalendarView.tsx  # Task manager & calendar scheduler
-        ├── CommandPalette.tsx    # Keyboard search overlay (Ctrl+K)
-        ├── DocumentViewerModal.ts# File dropzone & multimodal text extractor
-        ├── SettingsModal.tsx     # System settings, voice picker & user profile
-        └── MermaidRenderer.tsx   # Mermaid.js diagram renderer component
+        ├── Header.tsx            # Top bar, active agent badge, command palette trigger, theme toggle
+        ├── Sidebar.tsx           # Left navigation, agent switcher directory, file dropzone button
+        ├── RightPanel.tsx        # Explainable AI (XAI) drawer, confidence meter, citations & smart actions
+        ├── ChatWorkspace.tsx     # Chat stream, Recharts visualizer, speech audio player, prompt input
+        ├── ExecutiveDashboard.tsx# Business intelligence dashboard with Recharts metrics
+        ├── KnowledgeBaseView.tsx # Enterprise document repository search & article creator
+        ├── ResumeScreenerView.tsx# Candidate ATS fit screener, skill gap matrix & interview questions
+        ├── MeetingHubView.tsx    # Transcript summarizer, key decisions log & follow-up email generator
+        ├── TaskCalendarView.tsx  # Priority matrix task board & calendar schedule planner
+        ├── CommandPalette.tsx    # Global keyboard search modal (Ctrl+K)
+        ├── DocumentViewerModal.ts# Drag-and-drop file upload modal & text paste box
+        ├── SettingsModal.tsx     # Theme selector, voice configuration & user profile editor
+        └── MermaidRenderer.tsx   # Mermaid.js diagram renderer wrapper component
 ```
 
 ---
 
-## 🔑 Environment Variables & Setup
-
-Create a `.env` file in the root directory (or configure via your platform Secrets panel):
-
-```env
-# GEMINI_API_KEY: Required for Gemini AI API calls.
-# Obtain key from Google AI Studio (https://aistudio.google.com/app/apikey)
-GEMINI_API_KEY="your_actual_gemini_api_key_here"
-
-# APP_URL: Optional host URL
-APP_URL="http://localhost:3000"
-```
-
-### How to Obtain a Gemini API Key
-1. Visit [Google AI Studio](https://aistudio.google.com/).
-2. Sign in with your Google Account.
-3. Click **Get API Key** → **Create API Key in new project**.
-4. Copy the key and insert it as `GEMINI_API_KEY` in your environment variables.
-
----
-
-## 💻 Local Installation & Execution
+## 🛠 Installation & Environment Setup
 
 ### Prerequisites
 - **Node.js**: v20.0.0 or higher
 - **npm**: v10.0.0 or higher
 
-### Step-by-Step Launch
+### Obtaining a Gemini API Key
+1. Navigate to [Google AI Studio](https://aistudio.google.com/).
+2. Sign in with your Google Account.
+3. Click **Get API Key** → **Create API Key in new project**.
+4. Copy the key and add it to your `.env` file or environment credentials.
+
+### Local Development Launch
 
 ```bash
-# 1. Clone or extract the repository
+# 1. Clone the repository
+git clone https://github.com/your-org/officemind-ai.git
 cd officemind-ai
 
 # 2. Install dependencies
 npm install
 
-# 3. Build application bundle (Verifies TypeScript & bundling)
-npm run build
+# 3. Configure Environment Variables
+cp .env.example .env
+# Edit .env and paste your GEMINI_API_KEY
 
 # 4. Start Development Server
 npm run dev
-# The application will start at http://localhost:3000
 ```
 
----
+The application server will boot at **`http://localhost:3000`**.
 
-## 🛠 Tech Stack Summary
+### Production Build & Bundling
 
-- **Frontend Framework**: React 19, TypeScript
-- **Styling & UI**: Tailwind CSS v4, Lucide React Icons
-- **Backend Service**: Express 4, Node.js (`tsx` runtime)
-- **AI Core**: `@google/genai` SDK (`gemini-3.6-flash`, `gemini-3.1-flash-tts-preview`)
-- **Data Visualizations**: Recharts, Mermaid.js
-- **Document Processing**: Multimodal Gemini Extractor, PapaParse CSV, XLSX, Mammoth
+The build system compiles both the Vite React frontend and the Express backend into production artifacts:
 
----
+```bash
+# Run production build
+npm run build
 
-## 🔮 Future Roadmap & Trade-offs
+# Start production server
+npm run start
+```
 
-### Current Architectural Trade-offs
-- **In-Memory Store**: Development state (tasks, knowledge articles) is stored in-memory on the Express server. In production, this seamlessly connects to PostgreSQL or Cloud SQL.
-- **Search Grounding**: Web search relies on native Google Search Grounding inside Gemini 3.6 Flash.
-
-### Planned Enhancements
-- [ ] **Vector Database Indexing**: Integrate FAISS / Pinecone for multi-thousand document vector search.
-- [ ] **PostgreSQL Persistence**: Connect Drizzle ORM to Cloud SQL for persistent multi-tenant organization storage.
-- [ ] **Slack / Microsoft Teams Plugin**: Direct webhooks for sending synthesized meeting minutes straight to channel feeds.
+- **Frontend static files** are compiled into `dist/`.
+- **Backend TypeScript server** is bundled into CommonJS `dist/server.cjs` using `esbuild`.
 
 ---
 
-## 📄 License
+## ❓ Troubleshooting & Frequently Asked Questions
 
-Distributed under the Apache 2.0 License. See `LICENSE` for details.
+### 1. Problem: Gemini API calls return `401 Unauthorized` or empty text.
+- **Cause**: The `GEMINI_API_KEY` environment variable is either missing or invalid.
+- **Fix**: Verify `.env` or your AI Studio Secrets panel. Ensure `GEMINI_API_KEY` is set without quotation typos.
+
+### 2. Problem: Speech-to-Text (STT) mic button does nothing.
+- **Cause**: Browser microphone permissions are blocked or browser lacks Speech Recognition support.
+- **Fix**: Use Google Chrome or Microsoft Edge and allow microphone access when prompted.
+
+### 3. Problem: Text-to-Speech (TTS) audio is silent.
+- **Cause**: Network restrictions blocking `gemini-3.1-flash-tts-preview` audio stream.
+- **Fix**: The application automatically falls back to Web Speech API speech synthesis in the browser.
+
+---
+
+## 🔮 Architectural Trade-offs & Future Roadmap
+
+### Current Trade-offs
+- **In-Memory Mock Store**: For instant local development execution without complex Docker dependencies, task records and knowledge documents reside in an in-memory database in `server.ts`.
+- **Stateless Agent Execution**: Agent interactions are stateless per HTTP request, passing conversation history windows (`chatHistory.slice(-4)`).
+
+### Planned Roadmap
+- [ ] **PostgreSQL & Drizzle ORM**: Swap the in-memory store for a persistent PostgreSQL database.
+- [ ] **FAISS Vector Search**: Implement local vector embeddings using Sentence Transformers for enterprise semantic search across 10,000+ PDFs.
+- [ ] **Slack & Teams Integration**: Auto-post synthesized meeting minutes directly to company Slack channels.
+
+---
+
+## 📜 License & Acknowledgments
+
+This project is licensed under the **Apache 2.0 License**.
+
+- Built with [Google Gemini API](https://ai.google.dev/)
+- Icons by [Lucide React](https://lucide.dev/)
+- Charts by [Recharts](https://recharts.org/)
+- Diagrams by [Mermaid.js](https://mermaid.js.org/)
 
 ---
 
 <div align="center">
-  <b>Built for Production by Enterprise AI Engineers</b>
+  <b>OfficeMind AI — Production-Quality Multi-Agent Workspace</b>
 </div>
