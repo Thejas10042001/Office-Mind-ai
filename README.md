@@ -425,6 +425,16 @@ npm run dev
 
 The application server will boot at **`http://localhost:3000`**.
 
+### Running Automated Test Suite
+
+```bash
+# Run unit & integration test suite (Vitest)
+npm test
+```
+
+- Verifies system agent declarations, capabilities, and router agent configuration.
+- Validates data model structures, priority matrix schemas, and operational metric types.
+
 ### Production Build & Bundling
 
 The build system compiles both the Vite React frontend and the Express backend into production artifacts:
@@ -475,7 +485,7 @@ npm run start
 
 This project is licensed under the **Apache 2.0 License**.
 
-- Built with Google Gemini API,Open ai,Clude ai
+- Built with [Google Gemini API](https://ai.google.dev/)
 - Icons by [Lucide React](https://lucide.dev/)
 - Charts by [Recharts](https://recharts.org/)
 - Diagrams by [Mermaid.js](https://mermaid.js.org/)
