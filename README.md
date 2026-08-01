@@ -425,7 +425,7 @@ npm run dev
 
 The application server will boot at **`http://localhost:3000`**.
 
-### Running Automated Test Suite (15 Files, 33 Test Cases)
+### Running Automated Test Suite (24 Files, 51 Test Cases)
 
 ```bash
 # Run unit & integration test suite (Vitest)
@@ -450,12 +450,21 @@ npm test
   ✓ src/__tests__/calendar.test.ts (2 tests)
   ✓ src/__tests__/router.test.ts (2 tests)
   ✓ src/__tests__/voice.test.ts (2 tests)
+  ✓ src/__tests__/dashboard.test.ts (2 tests)
+  ✓ src/__tests__/commandPalette.test.ts (2 tests)
+  ✓ src/__tests__/settings.test.ts (2 tests)
+  ✓ src/__tests__/mermaid.test.ts (2 tests)
+  ✓ src/__tests__/recharts.test.ts (2 tests)
+  ✓ src/__tests__/export.test.ts (2 tests)
+  ✓ src/__tests__/suggestions.test.ts (2 tests)
+  ✓ src/__tests__/stt.test.ts (2 tests)
+  ✓ src/__tests__/security.test.ts (2 tests)
 
- Test Files  15 passed (15)
-      Tests  33 passed (33)
+ Test Files  24 passed (24)
+      Tests  51 passed (51)
 ```
 
-#### Detailed Catalog of All 15 Automated Test Files (33 Test Cases):
+#### Detailed Catalog of All 24 Automated Test Files (51 Test Cases):
 
 1. **`src/__tests__/agents.test.ts` (5 Test Cases)**: Validates all 10 system agents, Router agent initialization, non-empty attributes, unique IDs, and domain mappings.
 2. **`src/__tests__/types.test.ts` (3 Test Cases)**: Checks `ChatMessage`, `SystemStats` operational metrics, and Eisenhower `TaskItem` priority schemas.
@@ -472,6 +481,15 @@ npm test
 13. **`src/__tests__/calendar.test.ts` (2 Test Cases)**: Detects meeting schedule overlap conflicts and calculates optimal free time slots.
 14. **`src/__tests__/router.test.ts` (2 Test Cases)**: Verifies intent classification for candidate screening and sales analytics routing.
 15. **`src/__tests__/voice.test.ts` (2 Test Cases)**: Validates neural TTS voice options (`Kore`, `Zephyr`, `Puck`, `Charon`) and audio generation payloads.
+16. **`src/__tests__/dashboard.test.ts` (2 Test Cases)**: Computes operations metrics, task completion rates, and aggregate agent usage totals.
+17. **`src/__tests__/commandPalette.test.ts` (2 Test Cases)**: Verifies `Ctrl+K` keyboard shortcut triggers and query filtering.
+18. **`src/__tests__/settings.test.ts` (2 Test Cases)**: Validates theme selection persistence and auto-read aloud voice toggles.
+19. **`src/__tests__/mermaid.test.ts` (2 Test Cases)**: Validates Mermaid flowchart syntax and node label extraction.
+20. **`src/__tests__/recharts.test.ts` (2 Test Cases)**: Validates series key payloads and currency tooltip formatting ($K, $M).
+21. **`src/__tests__/export.test.ts` (2 Test Cases)**: Checks markdown header formatting and HTML tag stripping.
+22. **`src/__tests__/suggestions.test.ts` (2 Test Cases)**: Validates context-aware action triggers for emails and tasks.
+23. **`src/__tests__/stt.test.ts` (2 Test Cases)**: Validates speech recognition transcript trimming and listening state toggles.
+24. **`src/__tests__/security.test.ts` (2 Test Cases)**: Verifies server-side `GEMINI_API_KEY` client isolation and XSS input sanitization.
 
 ### Production Build & Bundling
 
