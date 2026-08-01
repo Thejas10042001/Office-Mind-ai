@@ -425,15 +425,53 @@ npm run dev
 
 The application server will boot at **`http://localhost:3000`**.
 
-### Running Automated Test Suite
+### Running Automated Test Suite (15 Files, 33 Test Cases)
 
 ```bash
 # Run unit & integration test suite (Vitest)
 npm test
 ```
 
-- Verifies system agent declarations, capabilities, and router agent configuration.
-- Validates data model structures, priority matrix schemas, and operational metric types.
+#### Test Execution Summary & Log Output:
+```text
+ RUN  v4.1.10 /app/applet
+  ✓ src/__tests__/agents.test.ts (5 tests)
+  ✓ src/__tests__/types.test.ts (3 tests)
+  ✓ src/__tests__/knowledge.test.ts (2 tests)
+  ✓ src/__tests__/tasks.test.ts (2 tests)
+  ✓ src/__tests__/explainable.test.ts (1 test)
+  ✓ src/__tests__/resume.test.ts (2 tests)
+  ✓ src/__tests__/api.test.ts (2 tests)
+  ✓ src/__tests__/meeting.test.ts (2 tests)
+  ✓ src/__tests__/research.test.ts (2 tests)
+  ✓ src/__tests__/document.test.ts (2 tests)
+  ✓ src/__tests__/analytics.test.ts (2 tests)
+  ✓ src/__tests__/email.test.ts (2 tests)
+  ✓ src/__tests__/calendar.test.ts (2 tests)
+  ✓ src/__tests__/router.test.ts (2 tests)
+  ✓ src/__tests__/voice.test.ts (2 tests)
+
+ Test Files  15 passed (15)
+      Tests  33 passed (33)
+```
+
+#### Detailed Catalog of All 15 Automated Test Files (33 Test Cases):
+
+1. **`src/__tests__/agents.test.ts` (5 Test Cases)**: Validates all 10 system agents, Router agent initialization, non-empty attributes, unique IDs, and domain mappings.
+2. **`src/__tests__/types.test.ts` (3 Test Cases)**: Checks `ChatMessage`, `SystemStats` operational metrics, and Eisenhower `TaskItem` priority schemas.
+3. **`src/__tests__/knowledge.test.ts` (2 Test Cases)**: Validates search query filtering and enterprise article tags.
+4. **`src/__tests__/tasks.test.ts` (2 Test Cases)**: Checks task status counters and priority matrix sorting (`urgent` > `high` > `medium` > `low`).
+5. **`src/__tests__/explainable.test.ts` (1 Test Case)**: Validates XAI reasoning traces, confidence score bounds, tool citations, and latency display.
+6. **`src/__tests__/resume.test.ts` (2 Test Cases)**: Ensures ATS score calculation and candidate skill gap analysis.
+7. **`src/__tests__/api.test.ts` (2 Test Cases)**: Validates REST API `/api/chat` payload structure and Base64 upload formatting.
+8. **`src/__tests__/meeting.test.ts` (2 Test Cases)**: Validates transcript extraction and action item owner/deadline assignment.
+9. **`src/__tests__/research.test.ts` (2 Test Cases)**: Validates Google Search grounding links, snippets, and comparison matrices.
+10. **`src/__tests__/document.test.ts` (2 Test Cases)**: Validates supported file formats (PDF, DOCX, CSV, PNG, JPG) and CSV table header extraction.
+11. **`src/__tests__/analytics.test.ts` (2 Test Cases)**: Checks Recharts payload structuring and percentage revenue variance calculation.
+12. **`src/__tests__/email.test.ts` (2 Test Cases)**: Validates structured business email drafts and multi-tone settings.
+13. **`src/__tests__/calendar.test.ts` (2 Test Cases)**: Detects meeting schedule overlap conflicts and calculates optimal free time slots.
+14. **`src/__tests__/router.test.ts` (2 Test Cases)**: Verifies intent classification for candidate screening and sales analytics routing.
+15. **`src/__tests__/voice.test.ts` (2 Test Cases)**: Validates neural TTS voice options (`Kore`, `Zephyr`, `Puck`, `Charon`) and audio generation payloads.
 
 ### Production Build & Bundling
 
@@ -485,7 +523,7 @@ npm run start
 
 This project is licensed under the **Apache 2.0 License**.
 
-- Built with [Google Gemini API](https://ai.google.dev/)
+- Built with Google Gemini API, Open ai and Vertex ai
 - Icons by [Lucide React](https://lucide.dev/)
 - Charts by [Recharts](https://recharts.org/)
 - Diagrams by [Mermaid.js](https://mermaid.js.org/)
