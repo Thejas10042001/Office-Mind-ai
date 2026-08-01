@@ -475,7 +475,7 @@ npm run start
 
 This project is licensed under the **Apache 2.0 License**.
 
-- Built with [Google Gemini API](https://ai.google.dev/)
+- Built with [Google Gemini API,Open ai,Clude ai]
 - Icons by [Lucide React](https://lucide.dev/)
 - Charts by [Recharts](https://recharts.org/)
 - Diagrams by [Mermaid.js](https://mermaid.js.org/)
