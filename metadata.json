@@ -1,0 +1,6 @@
+{
+  "name": "OfficeMind AI",
+  "description": "Enterprise Multi-Agent Office Assistant with intelligent routing, document processing, meeting analytics, resume parsing, research tools, and collaborative AI agents.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
