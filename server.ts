@@ -5,6 +5,10 @@ import { GoogleGenAI, Type } from '@google/genai';
 import dotenv from 'dotenv';
 import { SYSTEM_AGENTS } from './src/data/agents';
 import { AgentId, ExplainableMetadata, SmartSuggestion, ChartDataPayload } from './src/types';
+import { parseResumeWithAI, cleanResumeText } from './server/services/resumeParser';
+import { generateTextEmbedding, calculateCosineSimilarity } from './server/services/embeddingEngine';
+import { extractJobRequirements, calculateATSMetrics } from './server/services/atsScorer';
+import { generateATSExplanation } from './server/services/atsExplanation';
 
 dotenv.config();
 
@@ -231,6 +235,85 @@ app.get('/api/meetings', (req, res) => {
 // Resumes Endpoints
 app.get('/api/resumes', (req, res) => {
   res.json({ resumes: DB.resumes });
+});
+
+// Hybrid Production ATS Screening Endpoint
+app.post('/api/ats/evaluate', async (req, res) => {
+  try {
+    const { jobDescription, candidateText, candidateName } = req.body;
+
+    if (!jobDescription || !candidateText) {
+      return res.status(400).json({ error: 'Both jobDescription and candidateText parameters are required.' });
+    }
+
+    const ai = getGenAI();
+
+    // Step 1: Clean & Parse Structured Resume Entities
+    const parsedResume = await parseResumeWithAI(ai, candidateText);
+    if (candidateName) {
+      parsedResume.contactInfo.name = candidateName;
+    }
+
+    // Step 2: Extract Target Job Requirements
+    const jobReqs = extractJobRequirements(jobDescription);
+
+    // Step 3: Generate Vector Embeddings (768-dim) for JD and Candidate Resume using gemini-embedding-2-preview
+    const jdEmbedding = await generateTextEmbedding(ai, jobDescription);
+    const resumeEmbedding = await generateTextEmbedding(ai, candidateText);
+
+    // Step 4: Compute NLP Cosine Similarity
+    const cosineSim = calculateCosineSimilarity(jdEmbedding, resumeEmbedding);
+
+    // Step 5: Compute Deterministic Weighted ATS Score
+    const metrics = calculateATSMetrics(parsedResume, jobReqs, cosineSim);
+
+    // Step 6: Generate Explainable AI Recruiter Analysis via Gemini
+    const report = await generateATSExplanation(ai, parsedResume, jobReqs, metrics);
+
+    // Save evaluation to memory DB leaderboard
+    const newEntry = {
+      id: `res-${Date.now()}`,
+      candidateName: parsedResume.contactInfo.name,
+      jobTitle: jobReqs.title || 'Senior Software Engineer',
+      atsScore: report.atsScore,
+      matchSummary: typeof report.recruiterSummary === 'string' ? report.recruiterSummary : `Candidate match score: ${report.atsScore}%`,
+      matchedSkills: report.matchedSkills,
+      missingSkills: report.missingSkills,
+      experienceYears: parsedResume.totalExperienceYears,
+      education: parsedResume.education[0] ? `${parsedResume.education[0].degree}` : 'Degree Holder',
+      recommendation: report.recommendation,
+      interviewQuestions: report.interviewQuestions
+    };
+
+    DB.resumes.unshift(newEntry);
+    DB.stats.totalResearchSessions += 1;
+    if (DB.stats.agentUsageCount.resume !== undefined) {
+      DB.stats.agentUsageCount.resume += 1;
+    }
+
+    res.json({
+      success: true,
+      report,
+      evaluation: newEntry
+    });
+  } catch (error: any) {
+    console.error('ATS evaluation error:', error);
+    res.status(500).json({ error: 'Failed to process candidate ATS evaluation', details: error?.message });
+  }
+});
+
+// Resume Structured Parsing Endpoint
+app.post('/api/ats/parse', async (req, res) => {
+  try {
+    const { rawText } = req.body;
+    if (!rawText) return res.status(400).json({ error: 'rawText parameter is required.' });
+
+    const ai = getGenAI();
+    const parsed = await parseResumeWithAI(ai, rawText);
+    res.json({ success: true, resume: parsed });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Failed to parse resume text', details: error?.message });
+  }
 });
 
 // Core Multi-Agent Chat Endpoint

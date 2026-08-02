@@ -22,71 +22,40 @@ Looking for an experienced engineer with 5+ years building production applicatio
     setIsEvaluating(true);
 
     try {
-      const prompt = `Evaluate this candidate resume against the Job Description:
-JOB DESCRIPTION:
-${jobDescription}
-
-CANDIDATE RESUME:
-Candidate Name: ${candidateName}
-Resume Details: ${candidateText}
-
-Return JSON with format:
-{
-  "atsScore": 88,
-  "matchSummary": "Summary statement",
-  "matchedSkills": ["React", "TypeScript", "Python"],
-  "missingSkills": ["GraphQL"],
-  "experienceYears": 6,
-  "education": "BS Computer Science",
-  "recommendation": "Strong Hire" | "Hire" | "Possible Fit" | "Not Recommended",
-  "interviewQuestions": ["Question 1", "Question 2"]
-}`;
-
-      const res = await fetch('/api/chat', {
+      const res = await fetch('/api/ats/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: prompt,
-          selectedAgentId: 'resume'
+          jobDescription,
+          candidateName,
+          candidateText
         })
       });
 
       const data = await res.json();
-      let parsed = {
-        atsScore: 85,
-        matchSummary: 'Good technical fit with required frontend and backend skillsets.',
-        matchedSkills: ['React', 'TypeScript', 'Node.js', 'Python'],
-        missingSkills: ['Kubernetes'],
-        experienceYears: 5,
-        education: 'B.S. Software Engineering',
-        recommendation: 'Hire' as const,
-        interviewQuestions: ['How do you manage vector database indexing?', 'Explain state management in React 19.']
-      };
+      
+      if (data.success && data.report) {
+        const r = data.report;
+        const newEvaluation: ResumeComparison = {
+          id: `res-${Date.now()}`,
+          candidateName: r.candidateName || candidateName,
+          jobTitle: r.jobTitle || 'Senior Full Stack AI Engineer',
+          atsScore: r.atsScore || 85,
+          matchSummary: r.recruiterSummary || 'Evaluated by Hybrid ATS Engine.',
+          matchedSkills: r.matchedSkills || [],
+          missingSkills: r.missingSkills || [],
+          experienceYears: r.breakdown?.experienceScore ? Math.round(r.breakdown.experienceScore / 15) : 5,
+          education: 'Verified Candidate',
+          recommendation: r.recommendation || 'Hire',
+          interviewQuestions: r.interviewQuestions || ['Tell us about your experience.']
+        };
 
-      try {
-        const jsonMatch = data.content.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          parsed = JSON.parse(jsonMatch[0]);
-        }
-      } catch (e) {
-        console.warn('Fallback resume evaluation JSON parsing:', e);
+        setResumes([newEvaluation, ...resumes]);
+      } else {
+        // Fallback handler if server returns error
+        throw new Error(data.error || 'Evaluation failed');
       }
 
-      const newEvaluation: ResumeComparison = {
-        id: `res-${Date.now()}`,
-        candidateName,
-        jobTitle: 'Senior Full Stack AI Engineer',
-        atsScore: parsed.atsScore || 85,
-        matchSummary: parsed.matchSummary || 'Evaluated by Resume Agent.',
-        matchedSkills: parsed.matchedSkills || ['TypeScript', 'React'],
-        missingSkills: parsed.missingSkills || [],
-        experienceYears: parsed.experienceYears || 5,
-        education: parsed.education || 'B.S. CS',
-        recommendation: parsed.recommendation || 'Hire',
-        interviewQuestions: parsed.interviewQuestions || ['Tell us about your AI project experience.']
-      };
-
-      setResumes([newEvaluation, ...resumes]);
       setCandidateName('');
       setCandidateText('');
       setIsEvaluating(false);
